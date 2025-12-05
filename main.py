@@ -39,7 +39,7 @@ def chat(query):
     global chatStr
     try:
         print(chatStr)
-        chatStr += f"Harry: {query}\n Jarvis: "
+        chatStr += f"User: {query}\n Pal AI: "
         response = model.generate_content(
             chatStr,
             generation_config=genai.types.GenerationConfig(
@@ -60,7 +60,7 @@ def chat(query):
                 try:
                     # Try to get text from response
                     response_text = response.text
-                    print(f"Jarvis: {response_text}")
+                    print(f"Pal AI: {response_text}")
                     say(response_text)
                     chatStr += f"{response_text}\n"
                     return response_text
@@ -68,7 +68,7 @@ def chat(query):
                     # Fallback: try to get from candidate content
                     if hasattr(candidate, 'content') and candidate.content.parts:
                         response_text = candidate.content.parts[0].text
-                        print(f"Jarvis: {response_text}")
+                        print(f"Pal AI: {response_text}")
                         say(response_text)
                         chatStr += f"{response_text}\n"
                         return response_text
@@ -79,21 +79,21 @@ def chat(query):
                         return error_msg
             elif finish_reason == 2:  # SAFETY - blocked
                 error_msg = "I'm sorry, but I can't respond to that request due to safety guidelines. Please try rephrasing your question."
-                print(f"Jarvis: {error_msg}")
+                print(f"Pal AI: {error_msg}")
                 say(error_msg)
                 # Don't add blocked response to chat history
-                chatStr = chatStr.replace(f"Harry: {query}\n Jarvis: ", "")
+                chatStr = chatStr.replace(f"User: {query}\n Pal AI: ", "")
                 return error_msg
             elif finish_reason == 3:  # MAX_TOKENS
                 error_msg = "Response was too long. Please try a shorter question."
-                print(f"Jarvis: {error_msg}")
+                print(f"Pal AI: {error_msg}")
                 say(error_msg)
                 return error_msg
             else:
                 error_msg = f"Response blocked (reason: {finish_reason}). Please rephrase your question."
-                print(f"Jarvis: {error_msg}")
+                print(f"Pal AI: {error_msg}")
                 say("Sorry, I couldn't process that. Please try again.")
-                chatStr = chatStr.replace(f"Harry: {query}\n Jarvis: ", "")
+                chatStr = chatStr.replace(f"User: {query}\n Pal AI: ", "")
                 return error_msg
         else:
             error_msg = "Sorry, I couldn't generate a response. Please try again."
@@ -179,11 +179,11 @@ def takeCommand():
             print(f"User said: {query}")
             return query
         except Exception as e:
-            return "Some Error Occurred. Sorry from Jarvis"
+            return "Some Error Occurred. Sorry from Pal AI"
 
 if __name__ == '__main__':
-    print('Welcome to Jarvis A.I')
-    say("Jarvis A.I")
+    print('Welcome to Pal AI')
+    say("Pal AI")
     while True:
         print("Listening...")
         query = takeCommand()
@@ -213,7 +213,7 @@ if __name__ == '__main__':
         elif "Using artificial intelligence".lower() in query.lower():
             ai(prompt=query)
 
-        elif "Jarvis Quit".lower() in query.lower():
+        elif "Pal AI Quit".lower() in query.lower() or "quit".lower() in query.lower():
             exit()
 
         elif "reset chat".lower() in query.lower():
