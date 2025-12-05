@@ -105,7 +105,7 @@ def chat(query):
         try:
             if response and response.text:
                 response_text = response.text
-                print(f"Jarvis: {response_text}")
+                print(f"Pal AI: {response_text}")
                 say(response_text)
                 chatStr += f"{response_text}\n"
                 return response_text
