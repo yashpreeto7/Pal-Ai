@@ -1,0 +1,6 @@
+venv
+.idea
+Openai
+Gemini
+*.pyc
+config.py 
